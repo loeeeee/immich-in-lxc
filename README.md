@@ -396,7 +396,8 @@ systemctl stop immich-web
 
 After stopping the old instance, update this repo by doing a `git pull` in the folder `immich-in-lxc` (using the `immich` user). 
 
-Then, the modify `REPO_TAG` value in `.env` file based on the one in `install.env`. 
+Then, refresh your `.env` from the `install.env` template you just pulled: copy `install.env` over `.env` and restore your customized values (`REPO_TAG`, `INSTALL_DIR`, `UPLOAD_DIR`, `isCUDA`, and the proxy settings). Updating only `REPO_TAG` is not enough — `install.env` gains new variables over time (e.g. `PROXY_NPM_DIST`), `install.sh` runs under `set -u`, and an outdated `.env` missing a key aborts the upgrade with an `unbound variable` error ([#111](https://github.com/loeeeee/immich-in-lxc/issues/111)).
+
 
 Finally, run the `install.sh` and it will update Immich, hopefully without problems.
 
